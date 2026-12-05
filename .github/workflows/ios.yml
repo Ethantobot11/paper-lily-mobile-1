@@ -170,11 +170,18 @@ jobs:
             exit 1
           fi
 
+      - name: Clean stale Mono artifacts
+        run: |
+          set -e
+          echo "Removing stale .mono, obj, and bin folders to prevent hash mismatches..."
+          rm -rf .mono
+          rm -rf obj
+          rm -rf bin
+
       - name: Generate GodotSharp bindings (CI)
         run: |
           set -e
-          echo "Generating .mono folder with Godot 3.5.3..."
-          # --headless prevents UI hangs, --build-solutions generates the correct GodotSharp DLLs
+          echo "Generating fresh .mono folder with Godot 3.5.3..."
           "$GODOT" --path . --headless --build-solutions --quit
 
       - name: Build C# solution (ExportDebug, matching the export config)
