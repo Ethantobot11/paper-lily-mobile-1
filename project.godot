@@ -8,6 +8,9 @@
 
 config_version=4
 
+[audio]
+mix_rate=48000
+
 [application]
 
 config/name="Paper Lily"
@@ -228,8 +231,8 @@ unhandled_exception_policy=1
 common/physics_jitter_fix=0.0
 
 [rendering]
-
 quality/intended_usage/framebuffer_allocation=0
+quality/driver/driver_name="GLES3"
 quality/intended_usage/framebuffer_allocation.mobile=1
 batching/precision/uv_contract=true
 quality/2d/use_pixel_snap=false
